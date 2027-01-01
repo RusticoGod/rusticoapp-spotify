@@ -9,6 +9,10 @@ use crate::theme::{self, Icon};
 use crate::updates::{DownloadState, Manager, Origin, Route};
 
 pub fn show(app: &mut App, ctx: &egui::Context) {
+    if crate::paths::AppDirs::dj_build() {
+        app.show_update = false;
+        return;
+    }
     if !app.show_update {
         return;
     }

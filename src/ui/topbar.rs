@@ -367,7 +367,11 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
                 ui.painter()
                     .layout_no_wrap(label, theme::medium(12.5), palette.accent)
             });
-            let update = app.update.clone();
+            let update = if crate::paths::AppDirs::dj_build() {
+                None
+            } else {
+                app.update.clone()
+            };
             let update_galley = update.as_ref().map(|update| {
                 let label = match &app.update_download {
                     crate::updates::DownloadState::Ready(_) => {
